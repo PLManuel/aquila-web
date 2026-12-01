@@ -1,0 +1,19 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  /** true on ink backgrounds. */
+  dark?: boolean;
+  class?: string;
+}
+const { eyebrow, title, dark = false, class: className } = Astro.props;
+---
+
+<header class:list={['max-w-3xl', className]}>
+  <p class:list={['eyebrow mb-4 flex items-center gap-3', dark ? 'text-on-dark' : 'text-slate']}>
+    <!-- Slanted bar from the logo: the only graphic motif (brief §6). Bronze as a shape, not text. -->
+    <span class="inline-block h-3.5 w-1.5 -skew-x-[26.57deg] bg-bronze" aria-hidden="true"></span>
+    {eyebrow}
+  </p>
+  <h2>{title}</h2>
+</header>

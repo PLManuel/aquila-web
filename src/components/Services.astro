@@ -1,0 +1,21 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import OrganizePillar from './pillars/OrganizePillar.astro';
+import AutomatePillar from './pillars/AutomatePillar.astro';
+import AdoptPillar from './pillars/AdoptPillar.astro';
+---
+
+<!-- Block 4 (brief §5.4). Top border separates it from block 3, which shares the paper background. -->
+<section id="servicios" class="border-t border-line py-section">
+  <div class="wrapper">
+    <SectionHeader
+      eyebrow="Qué hacemos"
+      title="Primero ordenamos. Luego automatizamos. Y lo sostiene tu equipo."
+    />
+    <div class="mt-10 grid gap-12 md:mt-14 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-0">
+      <OrganizePillar />
+      <AutomatePillar />
+      <AdoptPillar />
+    </div>
+  </div>
+</section>

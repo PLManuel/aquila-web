@@ -1,0 +1,30 @@
+---
+import SectionHeader from './SectionHeader.astro';
+
+// Block 3 (brief §5.3).
+const pains = [
+  { title: 'Todo pasa por ti.', text: 'Si no estás, las decisiones esperan.' },
+  { title: 'Tu equipo repite tareas.', text: 'Copiar, pegar, perseguir correos y volver a digitar.' },
+  { title: 'La información llega tarde.', text: 'Te enteras cuando ya no puedes corregir.' },
+  { title: 'Cada quien lo hace a su manera.', text: 'Y todo depende de quién esté ese día.' },
+];
+---
+
+<section id="situacion" class="py-section">
+  <div class="wrapper">
+    <SectionHeader eyebrow="¿Te suena?" title="Crecer sin orden sale caro." />
+    <ol class="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
+      {
+        pains.map((pain, i) => (
+          <li class="border-t border-line pt-5">
+            <span class="font-heading text-sm font-semibold text-slate" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="mt-3 text-xl">{pain.title}</h3>
+            <p class="mt-2 text-slate">{pain.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
