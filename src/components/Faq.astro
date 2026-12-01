@@ -1,0 +1,65 @@
+---
+import SectionHeader from './SectionHeader.astro';
+
+// Block 9 (brief §5.9). Native <details>: works without JS; JS only sends abrir_pregunta.
+const questions = [
+  {
+    q: '¿Tengo que comprar un software?',
+    a: 'Empezamos por lo que ya usas. Si no hace falta uno nuevo, no lo proponemos.',
+  },
+  {
+    q: '¿Mi empresa es muy pequeña para esto?',
+    a: 'Si hay tareas que se repiten o decisiones que siempre esperan por ti, hay por dónde empezar.',
+  },
+  {
+    q: '¿La IA va a reemplazar a mi equipo?',
+    a: 'Buscamos quitarle lo repetitivo. Las decisiones importantes las toma una persona.',
+  },
+  {
+    q: '¿Qué pasa con mis datos?',
+    a: 'Acordamos por escrito a qué información accedemos y para qué la usamos.',
+  },
+  {
+    q: '¿Cuánto tarda?',
+    a: 'El diagnóstico, de 2 a 3 semanas. Lo demás se planifica por hitos cortos.',
+  },
+  {
+    q: '¿Y después?',
+    a: 'Tu equipo queda entrenado. Si lo necesitas, seguimos con mantenimiento y mejoras.',
+  },
+];
+---
+
+<section id="preguntas" class="py-section">
+  <div class="wrapper grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+    <SectionHeader eyebrow="Preguntas" title="Lo que suelen preguntarnos." />
+    <div class="border-b border-line">
+      {
+        questions.map((item) => (
+          <details class="group border-t border-line" data-faq>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-heading text-lg font-semibold [&::-webkit-details-marker]:hidden">
+              {item.q}
+              {/* Plus that turns into minus when open: two thin lines, no icon. */}
+              <span class="relative size-4 shrink-0" aria-hidden="true">
+                <span class="absolute top-1/2 left-0 h-0.5 w-4 -translate-y-1/2 bg-ink" />
+                <span class="absolute top-0 left-1/2 h-4 w-0.5 -translate-x-1/2 bg-ink transition-transform group-open:scale-y-0" />
+              </span>
+            </summary>
+            <p class="max-w-2xl pb-6 text-slate">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  // abrir_pregunta: sent each time a question is opened (not when closed).
+  document.querySelectorAll<HTMLDetailsElement>('[data-faq]').forEach((details) => {
+    details.addEventListener('toggle', () => {
+      if (!details.open) return;
+      const question = details.querySelector('summary')?.textContent?.trim() ?? '';
+      window.umami?.track('abrir_pregunta', { question });
+    });
+  });
+</script>

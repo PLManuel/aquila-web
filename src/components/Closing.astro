@@ -1,0 +1,16 @@
+---
+import WhatsAppButton from './WhatsAppButton.astro';
+import { WHATSAPP_DISPLAY } from '../config';
+---
+
+<!-- Block 10 (brief §5.10). -->
+<section id="contacto" class="bg-ink py-section text-paper">
+  <div class="wrapper">
+    <h2 class="max-w-[20ch] text-h1">Cuéntanos qué no puede avanzar sin ti.</h2>
+    <p class="mt-4 text-lg text-on-dark md:mt-6 md:text-xl">Conversemos y vemos por dónde empezar.</p>
+    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-10">
+      <WhatsAppButton source="closing" variant="light" primary>Escríbenos por WhatsApp</WhatsAppButton>
+      <p class="font-heading text-on-dark">{WHATSAPP_DISPLAY}</p>
+    </div>
+  </div>
+</section>
