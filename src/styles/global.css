@@ -24,6 +24,13 @@
   --text-eyebrow: 0.75rem;
   --tracking-eyebrow: 0.22em;
 
+  /* Hero mark: bars rise from the base line (brief §6, Movimiento). */
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes rise {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
   --container-page: 72rem;
   --spacing-section: clamp(4rem, 9vw, 7rem);
   --spacing-gutter: clamp(1rem, 4vw, 2rem);
