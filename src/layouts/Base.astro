@@ -47,8 +47,9 @@ const ogImage = Astro.site ? new URL('/og-1200x630.png', Astro.site).href : unde
     {ogImage && <meta property="og:image:height" content="630" />}
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Preload only above-the-fold weights: headline (700) and body (400). -->
-    <Font cssVariable="--font-montserrat" preload={[{ weight: 700 }]} />
+    <!-- All three Montserrat weights appear in the hero (h1 700, eyebrow/button 600, link 500):
+         preloading only 700 made the hero resize when 500/600 arrived (Lighthouse CLS 0.23). -->
+    <Font cssVariable="--font-montserrat" preload />
     <Font cssVariable="--font-questrial" preload />
 
     {UMAMI_ID && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={UMAMI_ID}></script>}

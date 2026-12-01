@@ -19,3 +19,5 @@ pnpm-debug.log*
 
 CLAUDE.md
 docs/
+# wrangler local state
+.wrangler/

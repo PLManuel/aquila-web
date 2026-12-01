@@ -1,0 +1,8 @@
+# Cloudflare static asset headers (copied to dist/ on build).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Hashed build files (CSS, JS, fonts) never change: cache for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
