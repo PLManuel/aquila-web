@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" width="400" height="100">
+<title>Aquila Consulting</title>
+<g transform="translate(8,-8)">
+<path fill="#9A7B3E" d="M4 86 L16 86 L26 66 L14 66 Z"/>
+<path fill="#111111" d="M22 86 L34 86 L52 50 L40 50 Z"/>
+<path fill="#111111" d="M40 86 L52 86 L78 34 L66 34 Z"/>
+<path fill="#111111" d="M58 86 L70 86 L104 18 L92 18 Z"/>
+<rect fill="#111111" x="0" y="92" width="106" height="6"/>
+</g>
+<g transform="translate(150,18)" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="2">
+<path d="M3 40 L19 0 L35 40 M9 27 L29 27"/>
+<circle cx="69" cy="20" r="18"/>
+<path d="M77 30 L89 44"/>
+<path d="M103 0 L103 25 A15 15 0 0 0 133 25 L133 0"/>
+<path d="M150 0 L150 40"/>
+<path d="M166 0 L166 40 L190 40"/>
+<path d="M197 40 L213 0 L229 40 M203 27 L223 27"/>
+</g>
+<g transform="translate(151,70) scale(0.3)" fill="none" stroke="#525250" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="2">
+<path d="M37 5.9 A20 20 0 1 0 37 34.1"/>
+<circle cx="93" cy="20" r="20"/>
+<path d="M143 40 L143 0 L173 40 L173 0"/>
+<path d="M231 8 Q231 0 217 0 Q203 0 203 10 Q203 20 217 20 Q231 20 231 30 Q231 40 217 40 Q203 40 203 32"/>
+<path d="M263 0 L263 25 A15 15 0 0 0 293 25 L293 0"/>
+<path d="M323 0 L323 40 L347 40"/>
+<path d="M377 0 L407 0 M392 0 L392 40"/>
+<path d="M437 0 L437 40"/>
+<path d="M467 40 L467 0 L497 40 L497 0"/>
+<path d="M560.4 5.1 A20 20 0 1 0 567 20 L551 20"/>
+</g>
+</svg>

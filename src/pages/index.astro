@@ -1,0 +1,20 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/tokens.css';
+---
+
+<html lang="es-PE">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<Font cssVariable="--font-montserrat" preload />
+		<Font cssVariable="--font-questrial" preload />
+		<title>Aquila Consulting</title>
+	</head>
+	<body>
+		<h1 style="font-family: var(--font-titulo)">Aquila Consulting</h1>
+		<p style="font-family: var(--font-texto)">Proyecto iniciado.</p>
+	</body>
+</html>

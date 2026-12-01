@@ -1,0 +1,8 @@
+:root{
+  --tinta:#111111; --papel:#FAF9F6; --bronce:#9A7B3E; --pizarra:#525250;
+  --gris-claro:#EFEFEC; --linea:#C8C8C4; --sobre-oscuro:#A8A6A0;
+  --font-titulo:var(--font-montserrat),system-ui,sans-serif; --font-texto:var(--font-questrial),system-ui,sans-serif;
+  --h1:clamp(2.25rem,5vw,4rem); --h2:clamp(1.5rem,3vw,2.25rem); --cuerpo:1.0625rem; --eyebrow:.75rem;
+  --track-eyebrow:.22em; --ancho:72rem; --seccion:clamp(4rem,9vw,7rem); --gutter:clamp(1rem,4vw,2rem);
+}
+/* Bronce sobre papel: solo trazos, figuras y texto grande (contraste 3,8:1 aprox.). No usarlo en texto pequeño. */

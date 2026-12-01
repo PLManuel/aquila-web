@@ -1,0 +1,26 @@
+// @ts-check
+import { defineConfig, fontProviders } from 'astro/config';
+
+// https://astro.build/config
+export default defineConfig({
+  // PENDIENTE: dominio
+  // site: '',
+  fonts: [
+    {
+      name: 'Montserrat',
+      cssVariable: '--font-montserrat',
+      provider: fontProviders.fontsource(),
+      weights: [500, 600, 700],
+      styles: ['normal'],
+      subsets: ['latin'],
+    },
+    {
+      name: 'Questrial',
+      cssVariable: '--font-questrial',
+      provider: fontProviders.fontsource(),
+      weights: [400],
+      styles: ['normal'],
+      subsets: ['latin'],
+    },
+  ],
+});
