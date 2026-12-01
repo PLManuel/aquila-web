@@ -1,0 +1,62 @@
+---
+import Icon from '../assets/whatsapp.svg';
+import { WHATSAPP_URL } from '../config';
+---
+
+<a
+  href={WHATSAPP_URL}
+  target="_blank"
+  rel="noopener"
+  class="whatsapp-float"
+  aria-label="Escríbenos por WhatsApp"
+  data-umami-event="clic_whatsapp"
+  data-umami-event-source="float"
+>
+  <Icon width={28} height={28} fill="currentColor" aria-hidden="true" />
+</a>
+
+<script>
+  // Hide the floating button while a primary CTA (hero, closing) is on screen.
+  const float = document.querySelector<HTMLElement>('.whatsapp-float');
+  const ctas = document.querySelectorAll('[data-primary-cta]');
+  if (float && ctas.length) {
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      float.toggleAttribute('data-hidden', visible.size > 0);
+    });
+    ctas.forEach((cta) => observer.observe(cta));
+  }
+</script>
+
+<style>
+  .whatsapp-float {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--on-dark);
+    transition: opacity .2s, transform .2s, visibility .2s;
+  }
+  .whatsapp-float[data-hidden] {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(.5rem);
+  }
+  /* Mobile only (docs/DECISIONES.md). */
+  @media (min-width: 48rem) {
+    .whatsapp-float {
+      display: none;
+    }
+  }
+</style>

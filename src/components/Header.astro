@@ -1,0 +1,80 @@
+---
+import Logo from '../assets/aquila-primary.svg';
+import WhatsAppButton from './WhatsAppButton.astro';
+import { NAV } from '../config';
+---
+
+<header class="header">
+  <div class="container header__row">
+    <a href="#inicio" class="header__logo" aria-label="Aquila Consulting, ir al inicio">
+      <Logo width={152} height={38} aria-hidden="true" />
+    </a>
+    <nav aria-label="Principal" class="header__nav">
+      <ul>
+        {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <WhatsAppButton source="header" class="header__cta">Conversemos</WhatsAppButton>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .header__row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 4rem;
+  }
+  .header__logo {
+    display: block;
+    line-height: 0;
+    margin-right: auto;
+  }
+  /* Full logo minimum width: 120px (brief §6). */
+  .header__logo :global(svg) {
+    width: clamp(120px, 34vw, 152px);
+    height: auto;
+  }
+  /* Mobile: logo + CTA only (docs/DECISIONES.md). */
+  .header__nav {
+    display: none;
+  }
+  .header__nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .header__nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: .9375rem;
+  }
+  .header__nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: .35em;
+    text-decoration-thickness: 1px;
+  }
+  .header :global(.header__cta) {
+    min-height: 2.75rem;
+    padding-inline: 1.125rem;
+  }
+  @media (min-width: 48rem) {
+    .header__nav {
+      display: block;
+    }
+    .header__row {
+      min-height: 4.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+import { WHATSAPP_URL } from '../config';
+
+interface Props {
+  /** Section the click comes from; sent with the clic_whatsapp event. */
+  source: string;
+  /** dark: on paper backgrounds. light: on ink backgrounds. */
+  variant?: 'dark' | 'light';
+  /** Primary CTA: the floating button hides while this one is on screen. */
+  primary?: boolean;
+  class?: string;
+}
+
+const { source, variant = 'dark', primary = false, class: className } = Astro.props;
+---
+
+<a
+  href={WHATSAPP_URL}
+  target="_blank"
+  rel="noopener"
+  class:list={['button', `button--${variant}`, className]}
+  data-umami-event="clic_whatsapp"
+  data-umami-event-source={source}
+  data-primary-cta={primary ? '' : undefined}
+>
+  <slot />
+</a>
