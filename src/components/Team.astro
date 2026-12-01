@@ -1,0 +1,29 @@
+---
+import SectionHeader from './SectionHeader.astro';
+
+// Block 8 (brief §5.8). Specialties only: no names, photos, employers or certifications (brief §3).
+const specialties = [
+  { name: 'Ingeniería industrial', contribution: 'Procesos, organización, mejora continua e indicadores' },
+  { name: 'Software', contribution: 'Automatizaciones, integraciones y aplicaciones' },
+  { name: 'Sistemas', contribution: 'Datos, infraestructura y agentes de IA' },
+];
+---
+
+<section id="equipo" class="bg-light-gray py-section">
+  <div class="wrapper">
+    <SectionHeader eyebrow="Equipo" title="Un equipo, tres especialidades." />
+    <ul class="mt-10 grid gap-10 md:mt-14 md:grid-cols-3 md:gap-8">
+      {
+        specialties.map((item) => (
+          <li class="border-t-2 border-ink pt-6">
+            <h3 class="text-2xl">{item.name}</h3>
+            <p class="mt-3 text-slate">{item.contribution}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-12 font-heading text-xl font-semibold md:mt-16 md:text-2xl">
+      El mismo equipo diseña, construye y entrena.
+    </p>
+  </div>
+</section>
