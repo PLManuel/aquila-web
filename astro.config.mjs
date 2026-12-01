@@ -5,7 +5,6 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  // PENDIENTE: dominio
   site: 'plmanuel.dpdns.org',
   fonts: [
     {

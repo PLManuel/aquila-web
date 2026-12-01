@@ -10,5 +10,4 @@ export const NAV = [
   { href: '#equipo', label: 'Equipo' },
 ] as const;
 
-// PENDING: Umami Cloud website ID. Without it the script is not loaded.
 export const UMAMI_ID = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;

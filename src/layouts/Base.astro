@@ -17,7 +17,7 @@ const {
   description = 'Ordenamos tu operación, automatizamos lo repetitivo con IA y entrenamos a tu equipo para sostenerlo. Lima, Perú.',
 } = Astro.props;
 
-// Without `site` (domain pending) there is no absolute URL: canonical and og:image/og:url are skipped.
+// Without `site` there is no absolute URL: canonical and og:image/og:url are skipped.
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL('/og-1200x630.png', Astro.site).href : undefined;
 ---
