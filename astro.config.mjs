@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'plmanuel.dpdns.org',
+  site: 'https://plmanuel.dpdns.org',
   fonts: [
     {
       name: 'Montserrat',
