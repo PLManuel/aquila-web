@@ -1,0 +1,64 @@
+---
+import SectionHeader from './SectionHeader.astro';
+
+// Block 6 (brief §5.6). No Prosci or certification body logos.
+const frameworks = [
+  {
+    for: 'el proceso',
+    framework: 'Lean Six Sigma · DMAIC',
+    // First appearance of DMAIC: spell it out (brief §5.6).
+    result: 'Definir, medir, analizar, mejorar y controlar: se decide con datos',
+  },
+  {
+    for: 'las personas',
+    framework: 'ADKAR',
+    result: 'Que cada persona entienda el cambio, lo quiera y sepa hacerlo',
+  },
+  {
+    for: 'que se quede',
+    framework: 'Gestión del aprendizaje',
+    result: 'El conocimiento queda en el equipo, no en una sola persona',
+  },
+];
+
+const steps = [
+  { title: 'Miramos.', text: 'Vamos a la operación y escuchamos a quienes la sostienen.' },
+  { title: 'Ordenamos.', text: 'Buscamos la causa en el proceso, no culpables.' },
+  { title: 'Construimos.', text: 'Probamos con casos reales, en entregas cortas.' },
+  { title: 'Entrenamos.', text: 'Tu equipo aprende usando su propio trabajo.' },
+  { title: 'Acompañamos.', text: 'Medimos, ajustamos y mejoramos.' },
+];
+---
+
+<section id="metodo" class="bg-light-gray py-section">
+  <div class="wrapper">
+    <SectionHeader eyebrow="Método" title="Fundamentos sólidos. Personas al centro." />
+
+    <ul class="mt-10 grid gap-10 md:mt-14 md:grid-cols-3 md:gap-8">
+      {
+        frameworks.map((item) => (
+          <li class="border-t-2 border-ink pt-6">
+            <p class="eyebrow text-slate">Para {item.for}</p>
+            <h3 class="mt-4 text-2xl">{item.framework}</h3>
+            <p class="mt-3 text-slate">{item.result}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3 class="mt-16 text-2xl md:mt-20">Cómo avanzamos</h3>
+    <ol class="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        steps.map((step, i) => (
+          <li class="border-t border-line pt-5">
+            <span class="font-heading text-sm font-semibold text-slate" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <p class="mt-3 font-heading text-lg font-semibold">{step.title}</p>
+            <p class="mt-1 text-slate">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

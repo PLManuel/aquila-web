@@ -1,0 +1,55 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+
+// Block 5 (brief §5.5). PENDING: price. Not shown until defined (docs/DECISIONES.md).
+const deliverables = [
+  'Los cuellos de botella de tu operación',
+  'Las horas que se pierden en tareas repetidas',
+  'El retorno estimado de cada mejora',
+  'Una hoja de ruta priorizada por impacto y esfuerzo',
+];
+---
+
+<section id="diagnostico" class="bg-ink py-section text-paper">
+  <div class="wrapper grid gap-12 md:grid-cols-2 md:gap-16">
+    <div>
+      <SectionHeader
+        dark
+        eyebrow="Empieza aquí"
+        title="En 2 a 3 semanas sabes qué ordenar, qué automatizar y por dónde empezar."
+      />
+      <!-- Primary CTA too: the floating button would duplicate it on screen. -->
+      <WhatsAppButton source="diagnostic" variant="light" primary class="mt-8 md:mt-10">
+        Agenda tu diagnóstico
+      </WhatsAppButton>
+    </div>
+    <div class="md:pt-10">
+      <h3 class="text-xl">Recibes:</h3>
+      <ul class="mt-4 border-t border-on-dark/30">
+        {
+          deliverables.map((item) => (
+            <li class="border-b border-on-dark/30 py-4 text-lg text-paper">{item}</li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  // ver_diagnostico: sent once, when half of the offer block is on screen.
+  const section = document.getElementById('diagnostico');
+  if (section) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          window.umami?.track('ver_diagnostico');
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(section);
+  }
+</script>
