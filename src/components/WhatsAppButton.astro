@@ -6,19 +6,34 @@ interface Props {
   source: string;
   /** dark: on paper backgrounds. light: on ink backgrounds. */
   variant?: 'dark' | 'light';
+  size?: 'sm' | 'md';
   /** Primary CTA: the floating button hides while this one is on screen. */
   primary?: boolean;
   class?: string;
 }
 
-const { source, variant = 'dark', primary = false, class: className } = Astro.props;
+const { source, variant = 'dark', size = 'md', primary = false, class: className } = Astro.props;
+
+const variants = {
+  dark: 'bg-ink text-paper hover:bg-ink-hover',
+  light: 'bg-paper text-ink hover:bg-light-gray',
+};
+const sizes = {
+  sm: 'min-h-11 px-4.5 text-[0.9375rem]',
+  md: 'min-h-12 px-6 py-3 text-base',
+};
 ---
 
 <a
   href={WHATSAPP_URL}
   target="_blank"
   rel="noopener"
-  class:list={['button', `button--${variant}`, className]}
+  class:list={[
+    'inline-flex items-center justify-center rounded-xs font-heading font-semibold no-underline transition-colors',
+    variants[variant],
+    sizes[size],
+    className,
+  ]}
   data-umami-event="clic_whatsapp"
   data-umami-event-source={source}
   data-primary-cta={primary ? '' : undefined}

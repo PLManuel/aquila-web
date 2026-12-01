@@ -1,102 +1,84 @@
-@import './tokens.css';
+@import 'tailwindcss';
 
-*, *::before, *::after { box-sizing: border-box; }
+/*
+ * Brand tokens from the brief (§6). Brief names: tinta=ink, papel=paper, bronce=bronze, pizarra=slate,
+ * gris claro=light-gray, línea=line, gris sobre oscuro=on-dark.
+ * Default palette and fonts are cleared so only brand values exist (bg-ink, text-slate, font-heading…).
+ * `static` keeps the variables in the output so they can also be used from plain CSS.
+ */
+@theme static {
+  --color-*: initial;
+  --color-ink: #111111;
+  --color-paper: #faf9f6;
+  --color-bronze: #9a7b3e; /* On paper fails small-text contrast (~3.8:1): strokes, shapes, large text only. */
+  --color-slate: #525250;
+  --color-light-gray: #efefec;
+  --color-line: #c8c8c4;
+  --color-on-dark: #a8a6a0;
+  --color-ink-hover: #2a2a2a;
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
+  --font-*: initial;
+  --text-h1: clamp(2.25rem, 5vw, 4rem);
+  --text-h2: clamp(1.5rem, 3vw, 2.25rem);
+  --text-body: 1.0625rem;
+  --text-eyebrow: 0.75rem;
+  --tracking-eyebrow: 0.22em;
 
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: var(--body-size);
-  line-height: 1.6;
-  overflow-x: clip;
-}
-
-h1, h2, h3 {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  line-height: 1.15;
-  margin: 0;
-  text-wrap: balance;
-}
-h1 { font-size: var(--h1); font-weight: 700; letter-spacing: -.01em; }
-h2 { font-size: var(--h2); }
-
-p { margin: 0; text-wrap: pretty; }
-img, svg { display: block; max-width: 100%; }
-a { color: inherit; }
-
-/* Keep anchor targets clear of the sticky header. */
-[id] { scroll-margin-top: 5rem; }
-
-:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+  --container-page: 72rem;
+  --spacing-section: clamp(4rem, 9vw, 7rem);
+  --spacing-gutter: clamp(1rem, 4vw, 2rem);
 }
 
-.container {
-  width: 100%;
-  max-width: var(--max-width);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+/* Font families point at the variables injected by Astro's <Font /> (astro.config.mjs). */
+@theme inline {
+  --font-heading: var(--font-montserrat), system-ui, sans-serif;
+  --font-body: var(--font-questrial), system-ui, sans-serif;
 }
 
-.section { padding-block: var(--section-space); }
-.section--ink { background: var(--ink); color: var(--paper); }
-.section--gray { background: var(--light-gray); }
-
-.eyebrow {
-  font-family: var(--font-heading);
-  font-size: var(--eyebrow-size);
-  font-weight: 600;
-  letter-spacing: var(--eyebrow-tracking);
-  text-transform: uppercase;
-  color: var(--slate);
-}
-.section--ink .eyebrow { color: var(--on-dark); }
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3rem;
-  padding: .75rem 1.5rem;
-  border: 1px solid transparent;
-  border-radius: 2px;
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 1rem;
-  text-decoration: none;
-  transition: background-color .15s, color .15s;
-}
-.button--dark { background: var(--ink); color: var(--paper); }
-.button--dark:hover { background: #2a2a2a; }
-.button--light { background: var(--paper); color: var(--ink); }
-.button--light:hover { background: var(--light-gray); }
-
-.skip-link {
-  position: absolute;
-  left: 1rem;
-  top: -4rem;
-  z-index: 30;
-  padding: .75rem 1rem;
-  background: var(--ink);
-  color: var(--paper);
-}
-.skip-link:focus { top: 1rem; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+@layer base {
+  html {
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
   }
+  body {
+    @apply bg-paper text-ink font-body text-body leading-relaxed;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    @apply font-heading font-semibold leading-tight text-balance;
+  }
+  h1 { @apply text-h1 font-bold tracking-tight; }
+  h2 { @apply text-h2; }
+  p { @apply text-pretty; }
+  /* Keep anchor targets clear of the sticky header. */
+  [id] { scroll-margin-top: 5rem; }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Page width + side gutter, used by every section. */
+@utility wrapper {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* Uppercase spaced label (brief §6). Color is set per background: text-slate / text-on-dark. */
+@utility eyebrow {
+  font-family: var(--font-heading);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
 }

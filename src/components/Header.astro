@@ -4,77 +4,29 @@ import WhatsAppButton from './WhatsAppButton.astro';
 import { NAV } from '../config';
 ---
 
-<header class="header">
-  <div class="container header__row">
-    <a href="#inicio" class="header__logo" aria-label="Aquila Consulting, ir al inicio">
-      <Logo width={152} height={38} aria-hidden="true" />
+<header class="sticky top-0 z-10 border-b border-line bg-paper">
+  <div class="wrapper flex min-h-16 items-center gap-6 md:min-h-18">
+    <a href="#inicio" class="mr-auto block" aria-label="Aquila Consulting, ir al inicio">
+      <!-- Full logo minimum width: 120px (brief §6). -->
+      <Logo width={152} height={38} class="h-auto w-[clamp(120px,34vw,152px)]" aria-hidden="true" />
     </a>
-    <nav aria-label="Principal" class="header__nav">
-      <ul>
-        {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+    <!-- Mobile: logo + CTA only (docs/DECISIONES.md). -->
+    <nav aria-label="Principal" class="hidden md:block">
+      <ul class="flex gap-8">
+        {
+          NAV.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="font-heading text-[0.9375rem] font-medium no-underline decoration-1 underline-offset-[0.35em] hover:underline"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </nav>
-    <WhatsAppButton source="header" class="header__cta">Conversemos</WhatsAppButton>
+    <WhatsAppButton source="header" size="sm">Conversemos</WhatsAppButton>
   </div>
 </header>
-
-<style>
-  .header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
-  }
-  .header__row {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    min-height: 4rem;
-  }
-  .header__logo {
-    display: block;
-    line-height: 0;
-    margin-right: auto;
-  }
-  /* Full logo minimum width: 120px (brief §6). */
-  .header__logo :global(svg) {
-    width: clamp(120px, 34vw, 152px);
-    height: auto;
-  }
-  /* Mobile: logo + CTA only (docs/DECISIONES.md). */
-  .header__nav {
-    display: none;
-  }
-  .header__nav ul {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .header__nav a {
-    color: var(--ink);
-    text-decoration: none;
-    font-family: var(--font-heading);
-    font-weight: 500;
-    font-size: .9375rem;
-  }
-  .header__nav a:hover {
-    text-decoration: underline;
-    text-underline-offset: .35em;
-    text-decoration-thickness: 1px;
-  }
-  .header :global(.header__cta) {
-    min-height: 2.75rem;
-    padding-inline: 1.125rem;
-  }
-  @media (min-width: 48rem) {
-    .header__nav {
-      display: block;
-    }
-    .header__row {
-      min-height: 4.5rem;
-    }
-  }
-</style>

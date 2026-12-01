@@ -54,7 +54,7 @@ const ogImage = Astro.site ? new URL('/og-1200x630.png', Astro.site).href : unde
     {UMAMI_ID && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={UMAMI_ID}></script>}
   </head>
   <body>
-    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <a href="#contenido" class="absolute -top-16 left-4 z-30 bg-ink px-4 py-3 text-paper focus:top-4">Saltar al contenido</a>
     <Header />
     <main id="contenido">
       <slot />

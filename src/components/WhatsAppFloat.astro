@@ -3,11 +3,12 @@ import Icon from '../assets/whatsapp.svg';
 import { WHATSAPP_URL } from '../config';
 ---
 
+<!-- Mobile only (docs/DECISIONES.md). -->
 <a
   href={WHATSAPP_URL}
   target="_blank"
   rel="noopener"
-  class="whatsapp-float"
+  class="whatsapp-float fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-20 grid size-14 place-items-center rounded-full border border-on-dark bg-ink text-paper transition-[opacity,transform,visibility] duration-200 data-hidden:invisible data-hidden:translate-y-2 data-hidden:opacity-0 md:hidden"
   aria-label="Escríbenos por WhatsApp"
   data-umami-event="clic_whatsapp"
   data-umami-event-source="float"
@@ -31,32 +32,3 @@ import { WHATSAPP_URL } from '../config';
     ctas.forEach((cta) => observer.observe(cta));
   }
 </script>
-
-<style>
-  .whatsapp-float {
-    position: fixed;
-    right: 1rem;
-    bottom: calc(1rem + env(safe-area-inset-bottom));
-    z-index: 20;
-    display: grid;
-    place-items: center;
-    width: 3.5rem;
-    height: 3.5rem;
-    border-radius: 50%;
-    background: var(--ink);
-    color: var(--paper);
-    border: 1px solid var(--on-dark);
-    transition: opacity .2s, transform .2s, visibility .2s;
-  }
-  .whatsapp-float[data-hidden] {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(.5rem);
-  }
-  /* Mobile only (docs/DECISIONES.md). */
-  @media (min-width: 48rem) {
-    .whatsapp-float {
-      display: none;
-    }
-  }
-</style>
