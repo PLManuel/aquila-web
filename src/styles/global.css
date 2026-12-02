@@ -50,6 +50,11 @@
 
 @layer base {
   html {
+    /* Thin bronze bar on paper (desktop; mobile browsers draw their own). */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-bronze) var(--color-paper);
+    /* No grey flash on tap; keyboard focus still shows the bronze ring. */
+    -webkit-tap-highlight-color: transparent;
     @media (prefers-reduced-motion: no-preference) {
       scroll-behavior: smooth;
     }
@@ -66,6 +71,11 @@
   p { @apply text-pretty; }
   /* Keep anchor targets clear of the sticky header. */
   [id] { scroll-margin-top: 5rem; }
+  /* Brand selection; ink on bronze ≈4.6:1, readable on any section background. */
+  ::selection {
+    background-color: var(--color-bronze);
+    color: var(--color-ink);
+  }
   /* Bronze ring: ≥3:1 on paper, light gray and ink, so focus is visible on every background. */
   :focus-visible {
     outline: 2px solid var(--color-bronze);
@@ -106,6 +116,25 @@
       animation-timeline: var(--reveal-timeline);
       animation-range: entry 0% entry 60%;
     }
+  }
+}
+
+/*
+ * Sticky header: its bottom line and a soft shadow fade in over the first scroll (CSS scroll timeline).
+ * Without support the line is always there.
+ */
+@keyframes header-scrolled {
+  to { border-color: var(--color-line); box-shadow: 0 1px 12px rgb(17 17 17 / 0.06); }
+}
+@utility header-scrolled {
+  border-bottom: 1px solid var(--color-line);
+  @supports (animation-timeline: scroll()) {
+    border-color: transparent;
+    --header-timeline: scroll();
+    animation: header-scrolled linear both;
+    /* Via a variable for the same minifier reason as `reveal`. */
+    animation-timeline: var(--header-timeline);
+    animation-range: 0 6rem;
   }
 }
 

@@ -29,7 +29,8 @@ const ogImage = Astro.site ? new URL('/og-1200x630.png', Astro.site).href : unde
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#111111" />
+    <!-- Paper, so the mobile browser bar blends with the sticky header. -->
+    <meta name="theme-color" content="#faf9f6" />
     {canonical && <link rel="canonical" href={canonical} />}
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />

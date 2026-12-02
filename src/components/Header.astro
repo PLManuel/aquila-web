@@ -4,7 +4,7 @@ import WhatsAppButton from './WhatsAppButton.astro';
 import { NAV } from '../config';
 ---
 
-<header class="sticky top-0 z-10 border-b border-line bg-paper">
+<header class="header-scrolled sticky top-0 z-10 bg-paper">
   <div class="wrapper flex min-h-16 items-center gap-6 md:min-h-18">
     <a href="#inicio" class="mr-auto block" aria-label="Aquila Consulting, ir al inicio">
       <!-- Full logo minimum width: 120px (brief §6). -->
@@ -18,7 +18,7 @@ import { NAV } from '../config';
             <li>
               <a
                 href={item.href}
-                class="font-heading text-[0.9375rem] font-medium no-underline decoration-1 underline-offset-[0.35em] hover:underline"
+                class="bg-[linear-gradient(var(--color-bronze),var(--color-bronze))] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat pb-1 font-heading text-[0.9375rem] font-medium no-underline transition-[background-size] duration-300 hover:bg-[length:100%_1px]"
               >
                 {item.label}
               </a>
