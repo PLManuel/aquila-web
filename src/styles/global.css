@@ -103,18 +103,22 @@
  * support, and users with reduced motion, just see the content. Nothing is ever hidden without it.
  */
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(1.5rem); }
+  from { opacity: 0; transform: translateY(3rem); }
   to { opacity: 1; transform: none; }
 }
 @utility reveal {
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       --reveal-timeline: view();
-      animation: reveal linear both;
+      animation: reveal ease-out both;
       /* Via a variable on purpose: the minifier otherwise folds view() into the `animation`
          shorthand, which browsers reject, and the animation is silently dropped. */
       animation-timeline: var(--reveal-timeline);
-      animation-range: entry 0% entry 60%;
+      animation-range: entry 0% entry 100%;
+      /* Siblings in a row start a little later each, so a grid comes in as a cascade. */
+      &:nth-child(4n + 2) { animation-range-start: entry 15%; }
+      &:nth-child(4n + 3) { animation-range-start: entry 30%; }
+      &:nth-child(4n + 4) { animation-range-start: entry 45%; }
     }
   }
 }
