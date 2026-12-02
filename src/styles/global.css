@@ -138,6 +138,39 @@
   }
 }
 
+/* Reading progress: bronze line under the header that fills with the page scroll. Hidden without support. */
+@keyframes reading-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@utility reading-progress {
+  display: none;
+  @supports (animation-timeline: scroll()) {
+    display: block;
+    transform-origin: left;
+    --progress-timeline: scroll(root);
+    animation: reading-progress linear both;
+    animation-timeline: var(--progress-timeline);
+  }
+}
+
+/* FAQ answers slide open (Chromium; elsewhere they open at once, as before). */
+@utility details-smooth {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      interpolate-size: allow-keywords;
+      &::details-content {
+        block-size: 0;
+        overflow-y: clip;
+        transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+      }
+      &[open]::details-content {
+        block-size: auto;
+      }
+    }
+  }
+}
+
 /* Uppercase spaced label (brief §6). Color is set per background: text-slate / text-on-dark. */
 @utility eyebrow {
   font-family: var(--font-heading);
