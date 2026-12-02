@@ -24,9 +24,10 @@ import WhatsAppButton from './WhatsAppButton.astro';
         <WhatsAppButton source="hero" variant="light" primary>Agenda tu diagnóstico</WhatsAppButton>
         <a
           href="#metodo"
-          class="font-heading font-medium text-paper underline decoration-1 underline-offset-[0.35em] hover:decoration-2"
+          class="group inline-flex items-baseline gap-2 font-heading font-medium text-paper"
         >
-          Ver cómo trabajamos<span aria-hidden="true"> →</span>
+          <span class="underline decoration-1 underline-offset-[0.35em] group-hover:decoration-2">Ver cómo trabajamos</span>
+          <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
         </a>
       </div>
     </div>

@@ -175,6 +175,56 @@
   }
 }
 
+/*
+ * Top rule of a card, drawn left to right as the card enters (replaces border-t).
+ * `line-draw` = 1px line color; add `line-draw-strong` for the 2px ink rule.
+ */
+@keyframes line-draw {
+  from { scale: 0 1; }
+}
+@utility line-draw {
+  position: relative;
+  view-timeline-name: --card;
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: var(--line-w, 1px);
+    background: var(--line-c, var(--color-line));
+    transform-origin: left;
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        --line-timeline: --card;
+        animation: line-draw ease-out both;
+        /* Via a variable for the same minifier reason as `reveal`. */
+        animation-timeline: var(--line-timeline);
+        animation-range: entry 20% cover 35%;
+      }
+    }
+  }
+}
+@utility line-draw-strong {
+  --line-w: 2px;
+  --line-c: var(--color-ink);
+}
+
+/* Slanted bronze bar of section titles rises from its base, echoing the hero mark. */
+@keyframes bar-rise {
+  from { scale: 1 0; }
+}
+@utility bar-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      --bar-timeline: view();
+      transform-origin: bottom;
+      animation: bar-rise ease-out both;
+      animation-timeline: var(--bar-timeline);
+      animation-range: cover 10% cover 40%;
+    }
+  }
+}
+
 /* Uppercase spaced label (brief §6). Color is set per background: text-slate / text-on-dark. */
 @utility eyebrow {
   font-family: var(--font-heading);

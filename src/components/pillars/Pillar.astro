@@ -12,7 +12,7 @@ const { number, name, title, purpose, items } = Astro.props;
 ---
 
 <!-- From lg, rows join the parent's subgrid so lines and lists align across the three pillars. -->
-<article class="reveal border-t-2 border-ink pt-6 lg:row-span-4 lg:grid lg:grid-rows-subgrid">
+<article class="reveal line-draw line-draw-strong pt-6 lg:row-span-4 lg:grid lg:grid-rows-subgrid">
   <p class="eyebrow text-slate">{number} · {name}</p>
   <h3 class="mt-4 text-2xl">{title}</h3>
   <p class="mt-2 text-slate">{purpose}</p>

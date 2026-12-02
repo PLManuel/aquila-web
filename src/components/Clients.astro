@@ -38,7 +38,7 @@ const copies = marquee ? [false, true] : [false];
             aria-hidden={isCopy ? 'true' : undefined}
           >
             {clients.map(({ name, industry, Logo }) => (
-              <li class:list={['reveal border-t border-line pt-6', marquee && 'w-56 shrink-0']}>
+              <li class:list={['reveal line-draw pt-6', marquee && 'w-56 shrink-0']}>
                 <div class="flex h-20 items-center text-ink">
                   <Logo class="h-full w-auto max-w-full" aria-hidden="true" />
                 </div>
