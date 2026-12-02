@@ -6,7 +6,7 @@ export const WHATSAPP_URL =
 export const NAV = [
   { href: '#servicios', label: 'Servicios' },
   { href: '#metodo', label: 'Método' },
-  { href: '#casos', label: 'Casos' },
+  { href: '#clientes', label: 'Clientes' },
   { href: '#equipo', label: 'Equipo' },
 ] as const;
 

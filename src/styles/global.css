@@ -31,6 +31,12 @@
     to { transform: translateY(0); }
   }
 
+  /* Client strip (Clients.astro, from 5 clients): the list is duplicated, so -50% is one full loop. */
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+
   --container-page: 72rem;
   --spacing-section: clamp(4rem, 9vw, 7rem);
   --spacing-gutter: clamp(1rem, 4vw, 2rem);

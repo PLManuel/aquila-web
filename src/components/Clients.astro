@@ -1,0 +1,54 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import CorporacionJmk from '../assets/clients/corporacion-jmk.svg';
+import TenEightFastFood from '../assets/clients/10-8-fast-food.svg';
+
+// Block 7: replaces the anonymous case (boss request, 2026-12-02). Written permission from both clients.
+// Logos are single-color (currentColor = ink). To add a client: drop a monochrome SVG in
+// src/assets/clients/ with its dark fill replaced by currentColor, and add it here.
+const clients = [
+  { name: 'Corporación JMK', industry: 'Proyectos de iluminación', Logo: CorporacionJmk },
+  { name: '10.8 Fast Food', industry: 'Restaurante', Logo: TenEightFastFood },
+];
+
+// Few clients read better as a fixed row; from this many on, the row becomes a scrolling strip.
+const MARQUEE_FROM = 5;
+const marquee = clients.length >= MARQUEE_FROM;
+// The strip loops by translating a duplicated list by -50%; the copy is hidden from assistive tech.
+const copies = marquee ? [false, true] : [false];
+---
+
+<section id="clientes" class="py-section">
+  <div class="wrapper">
+    <SectionHeader eyebrow="Clientes" title="Empresas que ya trabajan con nosotros." />
+  </div>
+  <!-- Strip clipped to page width (72rem): from MARQUEE_FROM clients one copy is wider, so the loop has no gap. -->
+  <div class:list={['wrapper mt-10 md:mt-14', marquee && 'group overflow-hidden']}>
+    <div class:list={[marquee && 'flex w-max motion-safe:animate-marquee group-hover:[animation-play-state:paused]']}>
+      {
+        copies.map((isCopy) => (
+          <ul
+            class:list={[
+              marquee
+                ? ['flex gap-12 pr-12', isCopy && 'motion-reduce:hidden']
+                : 'grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8',
+              // Reduced motion: the strip stops and wraps like the fixed row.
+              marquee && 'motion-reduce:flex-wrap',
+            ]}
+            aria-hidden={isCopy ? 'true' : undefined}
+          >
+            {clients.map(({ name, industry, Logo }) => (
+              <li class:list={['reveal border-t border-line pt-6', marquee && 'w-56 shrink-0']}>
+                <div class="flex h-20 items-center text-ink">
+                  <Logo class="h-full w-auto max-w-full" aria-hidden="true" />
+                </div>
+                <h3 class="mt-5 text-xl">{name}</h3>
+                <p class="mt-1 text-slate">{industry}</p>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>
